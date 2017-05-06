@@ -29,6 +29,8 @@ For those of you who are curious as to what copying the "luma" folder from the r
 ### NTR CFW's Implementation
 To get started with LayeredFS, you will need to download the LayeredFS plugin builder onto your PC from [here](https://github.com/44670/layeredFS/archive/master.zip). 
 
+You will need Asia81's fantastic 3DS Hacking Toolkit installed onto your system to decrypt the .CIA file for the game to obtain the files necessary to create your NTR layeredfs.plg. Download the latest release from [here](https://github.com/Asia81/HackingToolkit3DS/releases).
+
 On your 3DS, you will need a compatible OFW that can use Boot NTR and you will also need the latest release. In addition to that, you will also need BootNTR installed on your system. This can be done using the .CIA file for the program or by downloading one of the multiple BootNTR programs from FBI's "TitleDB" menu option.
 
 Once NTR CFW and BootNTR is installed on your system, proceed with the following to use LayeredFS:
@@ -37,11 +39,36 @@ Once NTR CFW and BootNTR is installed on your system, proceed with the following
 * Download and install the latest version of Decrypt9 onto your system. Instructions for this can be found all over the net. If you followed the 3ds.guide to install CFW onto your system, you will already have it installed.
 * Install the game onto your system using the official eShop, freeShop or CIAngel.
   * Alternatively, if you own the physical cartridge, see below for more extended instructions.
+* Boot into Decrypt9 by holding whichever button you mapped it to when installing CFW or by opening the Luma chainloader and selecting the Decrypt9 payload.
+* Navigate to "Content Decryptor Options"
+* Navigate to "CIA Builder Options"
+* Select "CIA Builder (SysNAND/decr.)"
+  * If you still have an EmuNAND installed, select "CIA Builder (EmuNAND/decr.)
+* Follow the instructions to on the screen. Use the arrow keys to navigate to the game's installation folder, "/title/00040000/00190E00" and press A to start dumping and building the CIA.
+* This will take some time, but once it is done, turn off your system and insert your SD card into your computer.
+* Locate and open the "files9" directory on your SD card
+* If the dumping and decrypting process completed successfully, there will be a file called "000400000190E00.cia" in the folder. Copy this file to your PC.
+* Place the 3DS Hacking Toolkit executable into the folder where you placed the newly dumped CIA file. 
+* A command window will pop up. Don't worry, this is normal. Type the following into the command window, "CE"
+* The command window will ask for your CIA's name. Type it in correctly 
+  * You can rename it to something simpler, such as "taiko.cia" to avoid having to type in the entire TitleID into the command window)
+* The program will ask if you want to unpack the exeFS. Type "n" for no into the command window.
+* Once finished, the program will return to the option menu. You are done here, so you can either type "exit" into the window or close it using the buttons at the top of the window.
+* Look back at your folder where you placed your CIA file, and the Hacking Toolkit executable. There will now be a lot more files in the directory.
+* Copy the file named "DecryptedExeFS.bin" into whichever folder you extracted the layeredfs-master builder into earlier.
+* Inside that folder will be a folder titled "workdir"
+* Rename the "DecryptedExeFS.bin" to "ExeFS.bin" and place it into the "workdir" folder.
+* Go back to the main layeredfs-master folder and double click on "build_layeredfs.bat" file
+* Once it runs, it will exit automatically. Head back into the "workdir" folder and you will see a new file named "layeredfs.plg"
+* Go back to your 3DS's SD card and create a folder called "plugin". Inside that folder, you will also need to create a folder called "000400000190E00"
+* Copy and place the layeredfs.plg into the "000400000190E00" folder. The full folder structure for the file should be as follows: "SD:/plugins/000400000190E00/
+
+ 
 
 #### If you have the physical cartridge:
 * Download the latest LayeredFS release from this github repo
 * Download and install the latest version of Decrypt9 onto your system. Instructions for this can be found all over the net. If you followed the 3ds.guide to install CFW onto your system, you will already have it installed.
-* Boot into Decrypt9 by holding whichever button you mapped it to when installing CFW or by opening the Luma and selecting the Decrypt9 payload.
+* Boot into Decrypt9 by holding whichever button you mapped it to when installing CFW or by opening the Luma chainloader and selecting the Decrypt9 payload.
 * Navigate to "Gamecart Dumper Options"
 * Select the option to "Dump Cart to CIA"
 
