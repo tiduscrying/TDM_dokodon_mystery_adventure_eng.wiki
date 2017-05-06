@@ -7,4 +7,3 @@
    - [Physical Version](https://github.com/tiduscrying/TDM_dokodon_mystery_adventure_eng/wiki/LayeredFS#if-you-have-the-physical-cartridge)
 
 [HANS](https://github.com/tiduscrying/TDM_dokodon_mystery_adventure_eng/wiki/HANS)
- - 
